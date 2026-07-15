@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: ledgerline
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 60
+    envVars:
+      - key: COMPANY_NAME
+        sync: false
+      - key: COMPANY_ADDRESS
+        sync: false
+      - key: COMPANY_EMAIL
+        sync: false
+      - key: COMPANY_PHONE
+        sync: false
+      - key: ACCENT_COLOR
+        sync: false
+      - key: INVOICE_PREFIX
+        sync: false
+      - key: PAYMENT_TERMS_DAYS
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_USE_TLS
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true

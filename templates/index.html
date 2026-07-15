@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledgerline — {{ company_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-mark"></span><span class="brand-name">Ledgerline</span></div>
+    <span class="pill" id="emailStatusPill">Checking email setup…</span>
+  </div>
+</header>
+
+<main class="wrap app-main">
+
+  <section class="panel" id="panel-upload">
+    <div class="panel-head">
+      <div class="step-tag">01 · Upload data</div>
+      <h1 class="display">Drop in a client CSV</h1>
+      <p class="hint">Required columns: <code>client_name</code>, <code>client_email</code>, <code>description</code>, <code>rate</code>. Optional: <code>quantity</code>, <code>due_date</code>, <code>invoice_id</code>, <code>notes</code>.</p>
+    </div>
+
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <input type="file" id="fileInput" accept=".csv" hidden>
+      <span class="dz-title">Click to choose a .csv file, or drag it here</span>
+      <span class="dz-sub">or <a href="/static/sample_clients.csv" download>download a sample file</a> to try it instantly</span>
+    </label>
+
+    <div id="uploadError" class="error-box" hidden></div>
+
+    <div id="previewSection" hidden>
+      <h2 class="sub-head">Detected <span id="invoiceCount">0</span> invoice(s)</h2>
+      <div id="previewList" class="preview-list"></div>
+      <button class="btn btn-primary" id="generateBtn">Generate invoices →</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-results" hidden>
+    <div class="panel-head">
+      <div class="step-tag">02–04 · Generate → Download → Email</div>
+      <h1 class="display">Your invoices are ready</h1>
+      <p class="hint">Each one below is a real PDF on disk. Download it, or send it straight to the customer.</p>
+    </div>
+    <div id="resultsList" class="results-list"></div>
+    <button class="btn btn-ghost" id="startOverBtn">Start over with a new file</button>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>LEDGERLINE — {{ company_name|upper }}</span>
+    <span class="mono">RUNNING LOCALLY · PORT 5000</span>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
